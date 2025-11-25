@@ -7,29 +7,23 @@ services:
       - "8080:8080"
     environment:
       - ENVIRONMENT=development
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=test
+      - DB_USERNAME=test
+      - DB_PASSWORD=test
+      - DB_SSLMODE=disable
     depends_on:
-      postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/team/get?team_name=test"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
+      - postgres
 
   postgres:
     image: postgres:15
     environment:
-      - POSTGRES_DB=avito
-      - POSTGRES_USER=test
-      - POSTGRES_PASSWORD=test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
     ports:
       - "5432:5432"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d

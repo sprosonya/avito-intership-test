@@ -36,14 +36,39 @@ type LoggingConfig struct {
 }
 
 func (c *Config) DatabaseURL() string {
+	// Получаем значения из переменных окружения или используем значения из конфига
+	host := getEnv("DB_HOST", c.Database.Host)
+	port := getEnvInt("DB_PORT", c.Database.Port)
+	username := getEnv("DB_USERNAME", c.Database.Username)
+	password := getEnv("DB_PASSWORD", c.Database.Password)
+	name := getEnv("DB_NAME", c.Database.Name)
+	sslMode := getEnv("DB_SSLMODE", c.Database.SSLMode)
+
 	return fmt.Sprintf("postgres://%s:%s@%s:%d/%s?sslmode=%s",
-		c.Database.Username,
-		c.Database.Password,
-		c.Database.Host,
-		c.Database.Port,
-		c.Database.Name,
-		c.Database.SSLMode,
+		username,
+		password,
+		host,
+		port,
+		name,
+		sslMode,
 	)
+}
+
+// Вспомогательные функции для работы с переменными окружения
+func getEnv(key, defaultValue string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return defaultValue
+}
+
+func getEnvInt(key string, defaultValue int) int {
+	if value := os.Getenv(key); value != "" {
+		var result int
+		fmt.Sscanf(value, "%d", &result)
+		return result
+	}
+	return defaultValue
 }
 
 func Load() *Config {

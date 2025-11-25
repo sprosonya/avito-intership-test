@@ -3,9 +3,9 @@ server:
   environment: development
 
 database:
-  host: localhost
+  host: postgres
   port: 5432
-  name: avito
+  name: test
   username: test
   password: test
   ssl_mode: disable
