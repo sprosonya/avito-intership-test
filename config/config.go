@@ -36,7 +36,6 @@ type LoggingConfig struct {
 }
 
 func (c *Config) DatabaseURL() string {
-	// Получаем значения из переменных окружения или используем значения из конфига
 	host := getEnv("DB_HOST", c.Database.Host)
 	port := getEnvInt("DB_PORT", c.Database.Port)
 	username := getEnv("DB_USERNAME", c.Database.Username)
@@ -54,7 +53,6 @@ func (c *Config) DatabaseURL() string {
 	)
 }
 
-// Вспомогательные функции для работы с переменными окружения
 func getEnv(key, defaultValue string) string {
 	if value := os.Getenv(key); value != "" {
 		return value

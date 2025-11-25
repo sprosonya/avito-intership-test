@@ -5,7 +5,7 @@ server:
 database:
   host: postgres
   port: 5432
-  name: test
+  name: postgres
   username: test
   password: test
   ssl_mode: disable
